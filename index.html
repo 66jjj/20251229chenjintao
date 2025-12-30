@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实时聊天室</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 登录界面 -->
+    <div id="login-container" class="container">
+        <div class="login-box">
+            <h1>加入聊天室</h1>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" required placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label for="room">聊天室</label>
+                    <select id="room">
+                        <option value="general">公共聊天室</option>
+                        <option value="tech">技术交流</option>
+                        <option value="random">随便聊聊</option>
+                        <option value="ai">AI助手 💬</option>
+                    </select>
+                </div>
+                <button type="submit">进入聊天室</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 聊天界面 -->
+    <div id="chat-container" class="container hidden">
+        <div class="chat-layout">
+            <!-- 侧边栏 -->
+            <aside class="sidebar">
+                <div class="room-info">
+                    <h2 id="current-room">聊天室</h2>
+                    <span id="user-info">用户名</span>
+                </div>
+                <div class="user-list">
+                    <h3>在线用户 (<span id="user-count">0</span>)</h3>
+                    <ul id="users"></ul>
+                </div>
+            </aside>
+
+            <!-- 主聊天区域 -->
+            <main class="chat-main">
+                <div class="chat-header">
+                    <h1>实时聊天室</h1>
+                    <button id="logout-btn" class="logout-btn">退出</button>
+                </div>
+                
+                <div id="messages" class="messages"></div>
+                
+                <div class="typing-indicator" id="typing-indicator">
+                    <span id="typing-text"></span>
+                </div>
+                
+                <div class="message-tools">
+                    <button id="emoji-btn" class="tool-btn" title="表情">😊</button>
+                    <label for="file-upload" class="tool-btn" title="上传文件">📎</label>
+                    <input type="file" id="file-upload" accept="image/*,audio/*,video/*" style="display: none;">
+                    <button id="voice-btn" class="tool-btn" title="语音">🎤</button>
+                </div>
+                
+                <form id="message-form" class="message-form">
+                    <div class="input-group">
+                        <input type="text" id="message-input" placeholder="输入消息... (@AI 与AI对话)" autocomplete="off">
+                        <button type="submit">发送</button>
+                    </div>
+                </form>
+                
+                <!-- 表情选择器 -->
+                <div id="emoji-picker" class="emoji-picker hidden">
+                    <div class="emoji-grid">
+                        <span class="emoji-item">😀</span>
+                        <span class="emoji-item">😂</span>
+                        <span class="emoji-item">😍</span>
+                        <span class="emoji-item">🤔</span>
+                        <span class="emoji-item">😎</span>
+                        <span class="emoji-item">😭</span>
+                        <span class="emoji-item">😡</span>
+                        <span class="emoji-item">👍</span>
+                        <span class="emoji-item">👎</span>
+                        <span class="emoji-item">❤️</span>
+                        <span class="emoji-item">🎉</span>
+                        <span class="emoji-item">🔥</span>
+                        <span class="emoji-item">💯</span>
+                        <span class="emoji-item">🚀</span>
+                        <span class="emoji-item">💪</span>
+                        <span class="emoji-item">🙏</span>
+                        <span class="emoji-item">😊</span>
+                        <span class="emoji-item">🤝</span>
+                        <span class="emoji-item">✨</span>
+                        <span class="emoji-item">🌟</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
